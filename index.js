@@ -7,6 +7,7 @@ import userRoutes from './modules/user/user.route.js';
 import cropRoutes from './modules/crop/crop.route.js';
 import batchRoutes from './modules/batch/batch.route.js';
 import orderRoutes from './modules/order/order.route.js';
+import paymentRoutes from './modules/payment/payment.route.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -23,7 +24,7 @@ app.get('/', (req, res) => {
     res.send('krishi haat is open')
 })
 
-app.use('/api', userRoutes, cropRoutes, batchRoutes, orderRoutes);
+app.use('/api', userRoutes, cropRoutes, batchRoutes, orderRoutes, paymentRoutes);
 
 app.use((req, res) => {
     res.status(404).send({ message: 'Route not found' });
