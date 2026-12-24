@@ -3,6 +3,7 @@ import cors from 'cors';
 import 'dotenv/config';
 import { connectToMongoDB } from './config/db.js';
 import { errorHandler } from './middlewares/errorHandler.js';
+import userRoutes from './modules/user/user.route.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -18,6 +19,8 @@ await connectToMongoDB();
 app.get('/', (req, res) => {
     res.send('krishi haat is open')
 })
+
+app.use('/api', userRoutes);
 
 app.use((req, res) => {
     res.status(404).send({ message: 'Route not found' });
