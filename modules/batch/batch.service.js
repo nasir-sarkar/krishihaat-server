@@ -240,6 +240,10 @@ export const removeBatch = async (id, operatorEmail) => {
     if (confirmed) {
         throw new ApiError(400, 'This batch has confirmed orders and cannot be deleted');
     }
+    const refundDue = await Order.exists({ batchId: id, paymentStatus: 'refund_pending' });
+    if (refundDue) {
+        throw new ApiError(400, 'This batch has pending refunds and cannot be deleted');
+    }
     return Batch.deleteOne({ _id: id, operatorEmail });
 }
 
