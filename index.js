@@ -1,0 +1,29 @@
+import express from 'express';
+import cors from 'cors';
+import 'dotenv/config';
+import { connectToMongoDB } from './config/db.js';
+
+const app = express();
+const port = process.env.PORT || 5000;
+
+app.use(express.json({ limit: '100kb' }));
+app.use(express.urlencoded({ extended: false }));
+app.use(cors({
+    origin: process.env.CLIENT_URL || 'http://localhost:3000',
+}));
+
+await connectToMongoDB();
+
+app.get('/', (req, res) => {
+    res.send('krishi haat is open')
+})
+
+app.use((req, res) => {
+    res.status(404).send({ message: 'Route not found' });
+})
+
+app.listen(port, () => {
+    console.log(`krishi haat is running on port ${port}`)
+})
+
+export default app;
