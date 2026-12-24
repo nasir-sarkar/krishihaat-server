@@ -38,7 +38,7 @@ export const getOperatorStats = async (operatorEmail) => {
 }
 
 export const getAdminStats = async () => {
-    const [roles, totalBatches, totalRevenue, revenueByCategory] = await Promise.all([
+    const [roles, [batches], totalRevenue, revenueByCategory] = await Promise.all([
         User.aggregate([
             {
                 $group: {
@@ -48,7 +48,7 @@ export const getAdminStats = async () => {
                 },
             },
         ]),
-        Batch.countDocuments(),
+        Batch.aggregate([{ $group: { _id: null, total: { $sum: 1 } } }]),
         validRevenue(),
         Payment.aggregate([
             { $match: { status: 'VALID' } },
@@ -63,7 +63,7 @@ export const getAdminStats = async () => {
         totalUsers: roles.reduce((sum, role) => sum + role.count, 0),
         totalOperators: operators?.count ?? 0,
         pendingOperators: operators?.pending ?? 0,
-        totalBatches,
+        totalBatches: batches?.total ?? 0,
         totalRevenue,
         revenueByCategory,
     };
