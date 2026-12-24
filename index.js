@@ -4,6 +4,7 @@ import 'dotenv/config';
 import { connectToMongoDB } from './config/db.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import userRoutes from './modules/user/user.route.js';
+import cropRoutes from './modules/crop/crop.route.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -20,7 +21,7 @@ app.get('/', (req, res) => {
     res.send('krishi haat is open')
 })
 
-app.use('/api', userRoutes);
+app.use('/api', userRoutes, cropRoutes);
 
 app.use((req, res) => {
     res.status(404).send({ message: 'Route not found' });
