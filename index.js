@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 import { connectToMongoDB } from './config/db.js';
+import { errorHandler } from './middlewares/errorHandler.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -21,6 +22,8 @@ app.get('/', (req, res) => {
 app.use((req, res) => {
     res.status(404).send({ message: 'Route not found' });
 })
+
+app.use(errorHandler);
 
 app.listen(port, () => {
     console.log(`krishi haat is running on port ${port}`)
